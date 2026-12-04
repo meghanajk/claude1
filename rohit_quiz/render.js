@@ -7,6 +7,8 @@ const path = require("path");
   const [mode, out, ...rest] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const tl = require("fs").readFileSync(path.join(__dirname, "timeline.json"), "utf8");
+  await page.addInitScript(`window.TL = ${tl};`);
   await page.goto("file://" + path.join(__dirname, "quiz.html"));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);

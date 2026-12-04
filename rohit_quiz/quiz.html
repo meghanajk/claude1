@@ -53,9 +53,8 @@ body { font-family: "NotoTe", "Inter", "Noto Color Emoji", sans-serif; color: va
 .sc-head { position: absolute; left: 60px; right: 60px; top: 690px; }
 .sc-title { font: 900 78px "Inter", "Noto Color Emoji", sans-serif; color: var(--gold); letter-spacing: 1px; }
 .sc-q { margin-top: 18px; font-weight: 700; font-size: 42px; line-height: 1.45; }
-.table { position: absolute; left: 60px; width: 900px; top: 960px; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); }
-.row { display: flex; height: 104px; align-items: center; border-top: 2px solid var(--line); background: var(--panel); }
-.row:first-child { border-top: none; }
+.table { position: absolute; left: 60px; width: 900px; top: 960px; display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; height: 96px; align-items: center; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
 .row .c1 { width: 170px; height: 100%; display: flex; align-items: center; justify-content: center;
   background: #2a2a2e; font: 800 44px "Inter", sans-serif; }
 .row .c2 { padding-left: 32px; font-weight: 700; font-size: 40px; }
@@ -64,6 +63,9 @@ body { font-family: "NotoTe", "Inter", "Noto Color Emoji", sans-serif; color: va
 .row.top .c2 b { color: var(--gold); }
 .final { position: absolute; left: 60px; right: 60px; top: 1010px; }
 .final .f1 { font-weight: 800; font-size: 66px; line-height: 1.5; }
+.final .f3 { margin-top: 44px; font-weight: 700; font-size: 44px; line-height: 1.45; color: var(--white);
+  border-left: 8px solid var(--gold); padding-left: 24px; }
+.final .f3 b { font-family: "Inter", sans-serif; font-weight: 900; color: var(--gold); }
 .final .f2 { margin-top: 56px; display: inline-block; background: var(--red); font-weight: 800; font-size: 50px;
   padding: 14px 30px 20px; border-radius: 8px; }
 </style>
@@ -101,11 +103,12 @@ body { font-family: "NotoTe", "Inter", "Noto Color Emoji", sans-serif; color: va
 </section>
 
 <section class="scene" id="final">
-  <div class="photo" style="height:1000px"><img src="photos/wc_jersey.jpg" style="object-position:50% 15%"></div>
+  <div class="photo" style="height:1000px"><img src="photos/hook_batting.jpg" style="object-position:50% 20%"></div>
   <div class="brand"><span class="tag">HITMAN QUIZ</span></div>
   <div class="final">
     <div class="f1" id="f1">5కి 5 వచ్చాయా? నువ్వే అసలైన హిట్‌మ్యాన్ ఫ్యాన్! 👑</div>
     <div class="f2" id="f2">మీ స్కోర్ కామెంట్ చేయండి! ❤️</div>
+    <div class="f3" id="f3">మరిన్ని క్రికెట్ క్విజ్‌ల కోసం <b>FOLLOW</b> అవ్వండి!</div>
   </div>
 </section>
 
@@ -149,16 +152,15 @@ QS.forEach((Q, i) => {
   holder.appendChild(s);
 });
 
-// ---- timeline (seconds) ----
-const HOOK = 5.5, QLEN = 9.4, READ = 1.4, CD = 5, SCORE = 3.6, FINAL = 3.6;
-const T_Q0 = HOOK, T_SC = HOOK + QLEN * 5, T_FIN = T_SC + SCORE;
-window.DURATION = T_FIN + FINAL;
-window.CUES = { ticks: [], reveals: [] };
-for (let i = 0; i < 5; i++) {
-  const s = T_Q0 + i * QLEN + READ;
-  for (let k = 0; k < 5; k++) CUES.ticks.push(s + k);
-  CUES.reveals.push(s + CD);
-}
+// ---- timeline: every cue comes from timeline.json (measured from the voice-over) ----
+const TL = window.TL;
+window.DURATION = TL.end;
+const cuts = [...TL.questions.map(q => q.start), TL.score.start, TL.final.start];
+window.CUES = {
+  ticks: TL.questions.flatMap(q => q.count),
+  reveals: TL.questions.map(q => q.reveal),
+  cuts,
+};
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -166,53 +168,55 @@ function enter(el, t, start, dur = 0.35, dy = 24) {
   const p = ease((t - start) / dur);
   el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`;
 }
-function zoom(scene, local, len) {
-  scene.querySelector(".photo img").style.transform = `scale(${1 + 0.05 * clamp(local / len)})`;
+function zoom(scene, t, start, end) {
+  scene.querySelector(".photo img").style.transform = `scale(${1 + 0.06 * clamp((t - start) / (end - start))})`;
 }
 function show(id) {
   document.querySelectorAll(".scene").forEach(s => s.style.display = s.id === id ? "block" : "none");
   return document.getElementById(id);
 }
-// cut boundaries get a short dip-to-black (0.15 s out, 0.2 s in)
+// cuts sit inside pauses in the narration: short dip to black (0.12 s out, 0.18 s in)
 function fadeAt(t) {
-  const cuts = [T_Q0, ...[1, 2, 3, 4].map(i => T_Q0 + i * QLEN), T_SC, T_FIN];
   let o = 0;
   for (const c of cuts) {
-    if (t >= c - 0.15 && t < c) o = Math.max(o, (t - (c - 0.15)) / 0.15);
-    if (t >= c && t < c + 0.2) o = Math.max(o, 1 - (t - c) / 0.2);
+    if (t >= c - 0.12 && t < c) o = Math.max(o, (t - (c - 0.12)) / 0.12);
+    if (t >= c && t < c + 0.18) o = Math.max(o, 1 - (t - c) / 0.18);
   }
-  if (t < 0.25) o = Math.max(o, 1 - t / 0.25);
-  if (t > DURATION - 0.3) o = Math.max(o, (t - (DURATION - 0.3)) / 0.3);
+  if (t > TL.end - 0.5) o = Math.max(o, (t - (TL.end - 0.5)) / 0.5);
   return o;
 }
 
 window.setTime = function (t) {
   document.getElementById("fade").style.opacity = fadeAt(t);
-  if (t < T_Q0) {
-    const s = show("hook"); zoom(s, t, HOOK);
-    enter(document.getElementById("h0"), t, 0.1);
-    enter(document.getElementById("h1"), t, 0.35);
-    enter(document.getElementById("h2"), t, 2.6);
-  } else if (t < T_SC) {
-    const i = Math.min(4, Math.floor((t - T_Q0) / QLEN));
-    const local = t - T_Q0 - i * QLEN;
-    const s = show("q" + i); zoom(s, local, QLEN);
-    enter(s.querySelector(".qhead"), local, 0.05);
-    enter(s.querySelector(".qtext"), local, 0.15);
-    s.querySelectorAll(".opt").forEach((o, k) => enter(o, local, 0.3 + k * 0.08, 0.3, 18));
-    const cd = local - READ;
+  const Q = TL.questions;
+  if (t < Q[0].start) {
+    const s = show("hook"); zoom(s, t, 0, Q[0].start);
+    enter(document.getElementById("h0"), t, TL.hook.title);
+    enter(document.getElementById("h1"), t, TL.hook.l1);
+    enter(document.getElementById("h2"), t, TL.hook.l2);
+  } else if (t < TL.score.start) {
+    let i = 0; while (i < 4 && t >= Q[i + 1].start) i++;
+    const q = Q[i], end = i < 4 ? Q[i + 1].start : TL.score.start;
+    const s = show("q" + i); zoom(s, t, q.start, end);
+    enter(s.querySelector(".qhead"), t, q.head);
+    enter(s.querySelector(".qtext"), t, q.text);
+    s.querySelectorAll(".opt").forEach((o, k) => enter(o, t, q.opts[k], 0.3, 18));
+    // countdown: number changes exactly on each spoken number
     const timer = s.querySelector(".timer"), num = timer.querySelector(".num"), arc = timer.querySelector(".arc");
-    enter(timer, local, 0.2, 0.3, 0);
-    if (cd < CD) {
-      num.textContent = cd < 0 ? "5" : String(5 - Math.floor(cd));
-      arc.style.strokeDashoffset = C * clamp(cd / CD);
+    const c = q.count, step = (c[4] - c[0]) / 4, ringEnd = c[4] + step;
+    const ap = ease((t - (c[0] - 0.1)) / 0.2);
+    timer.style.opacity = ap; timer.style.transform = `scale(${0.85 + 0.15 * ap})`;
+    if (t < q.reveal) {
+      let k = 0; while (k < 4 && t >= c[k + 1]) k++;
+      num.textContent = String(5 - k);
+      arc.style.strokeDashoffset = C * clamp((t - c[0]) / (ringEnd - c[0]));
       arc.style.stroke = "#e1251b"; num.style.color = "#f5f5f5";
     } else {
       num.textContent = "✓"; num.style.color = "#1f9d55";
       arc.style.strokeDashoffset = 0; arc.style.stroke = "#1f9d55";
     }
     const correct = s.querySelectorAll(".opt")[QS[i].a];
-    const r = local - READ - CD;              // seconds since reveal
+    const r = t - q.reveal;                    // seconds since the answer is spoken
     if (r >= 0) {
       const p = ease(r / 0.25);
       correct.style.background = `rgba(31,157,85,${p})`;
@@ -220,21 +224,22 @@ window.setTime = function (t) {
       correct.querySelector(".k").style.background = `rgba(20,110,58,${p})`;
       const pop = r < 0.3 ? 1 + 0.035 * Math.sin(Math.PI * r / 0.3) : 1;
       correct.style.transform = `scale(${pop})`;
-      const d = correct.querySelector(".d"); d.style.opacity = ease((r - 0.2) / 0.3);
+      correct.querySelector(".d").style.opacity = ease((r - 0.2) / 0.3);
     } else {
       correct.style.background = ""; correct.style.borderColor = "";
       correct.querySelector(".k").style.background = "";
       correct.querySelector(".d").style.opacity = 0;
     }
-  } else if (t < T_FIN) {
-    const local = t - T_SC; const s = show("score"); zoom(s, local, SCORE);
-    enter(s.querySelector(".sc-title"), local, 0.05);
-    enter(s.querySelector(".sc-q"), local, 0.2);
-    s.querySelectorAll(".row").forEach((r, k) => enter(r, local, 0.45 + k * 0.1, 0.3, 16));
+  } else if (t < TL.final.start) {
+    const S = TL.score, s = show("score"); zoom(s, t, S.start, TL.final.start);
+    enter(s.querySelector(".sc-title"), t, S.title);
+    enter(s.querySelector(".sc-q"), t, S.title + 0.15);
+    s.querySelectorAll(".row").forEach((r, k) => enter(r, t, S.rows[k], 0.3, 16));
   } else {
-    const local = t - T_FIN; const s = show("final"); zoom(s, local, FINAL);
-    enter(document.getElementById("f1"), local, 0.1);
-    enter(document.getElementById("f2"), local, 0.7);
+    const F = TL.final, s = show("final"); zoom(s, t, F.start, TL.end);
+    enter(document.getElementById("f1"), t, F.f1);
+    enter(document.getElementById("f2"), t, F.f2);
+    enter(document.getElementById("f3"), t, F.f3);
   }
 };
 setTime(0);
