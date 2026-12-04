@@ -10,7 +10,10 @@ const fs = require('fs');
   const [mode, out, ...rest] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'quiz.html'));
+  const HTML = process.env.HTML || 'quiz.html';
+  await page.goto('file://' + path.join(__dirname, HTML));
+  if (fs.existsSync(path.join(__dirname, 'timeline.json')) && HTML !== 'quiz.html')
+    await page.evaluate(tl => window.init(tl), JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json'), 'utf8')));
   await page.evaluate(() => document.fonts.ready);
   // warm up every image so src swaps are instant
   await page.evaluate(async () => {
@@ -19,7 +22,7 @@ const fs = require('fs');
   const settle = () => page.evaluate(async () => {
     await Promise.all([...document.images].map(i => i.complete ? null : i.decode().catch(() => null)));
   });
-  const total = await page.evaluate(() => window.TIMELINE.T.total);
+  const total = await page.evaluate(() => window.TIMELINE ? window.TIMELINE.T.total : TL.total);
 
   if (mode === 'stills') {
     fs.mkdirSync(out, { recursive: true });

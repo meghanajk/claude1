@@ -1,0 +1,157 @@
+TFI CHARACTER QUIZ – SYNC TIMELINE
+Video timecode = voice-over timecode (voice starts at 00:00.000, no offset).
+Boundaries measured with ffmpeg silencedetect (-40 dB, 0.15 s) and every segment
+transcribed individually with Whisper medium (Telugu). Format mm:ss.mmm, 30 fps.
+Voice-over length: 01:40.200   Video length: 01:41.500
+
+SECTION                 AUDIO START–END          ON-SCREEN EVENT (video time)
+------------------------------------------------------------------------------------------------
+[OPENING HOOK]  scene 00:00.000
+Hook line 1             00:00.000–00:01.794  00:00.000 'మీరు నిజంగా TFI బానిసా? 😎🔥' + screenshot montage
+Hook line 2             00:02.271–00:05.412  00:02.271 'ఈ 5 క్యారెక్టర్ల పేర్లు చెప్పగలిగితే మీకు తిరుగులేదు!'
+Intro (చూద్దాం...)      00:05.877–00:06.168  00:05.877 'చూద్దాం...' appears
+Intro (నాలెడ్జ్)        00:06.383–00:07.741  00:06.383 'మీ సినిమా నాలెడ్జ్ ఎంత ఉందో!' appears
+
+[QUESTION 1 – ATHADU]  cut to q1.jpg at 00:08.058
+Q1 intro                00:08.058–00:09.096  00:08.058 screenshot + 'QUESTION 1/5' + movie name
+Q1 question             00:09.711–00:12.310  00:09.711 question text + options A–D
+Q1 5-sec prompt         00:12.691–00:15.409  (options stay on screen)
+Q1 countdown 5          00:15.944–00:16.408  00:15.944 countdown shows 5 (ring starts)
+Q1 countdown 4          00:16.992–00:17.518  00:16.992 countdown shows 4
+Q1 countdown 3          00:18.045–00:18.474  00:18.045 countdown shows 3
+Q1 countdown 2          00:19.023–00:19.461  00:19.023 countdown shows 2
+Q1 countdown 1          00:20.018–00:20.399  00:20.018 countdown shows 1; ring empties at 00:20.399
+Q1 'correct answer'     00:21.032–00:21.645  (ring stays empty until the answer)
+Q1 answer reveal        00:21.938–00:22.628  00:21.938 'Malli' green + ✓ + 'సరైన సమాధానం!'
+
+[QUESTION 2 – MAGADHEERA]  cut to q2.jpg at 00:22.986
+Q2 intro                00:22.986–00:24.061  00:22.986 screenshot + 'QUESTION 2/5' + movie name
+Q2 question             00:24.494–00:27.845  00:24.494 question text + options A–D
+Q2 5-sec prompt         00:28.422–00:29.397  (options stay on screen)
+Q2 countdown 5          00:29.564–00:30.420  00:29.564 countdown shows 5 (ring starts)
+Q2 countdown 4          00:30.870–00:31.412  00:30.870 countdown shows 4
+Q2 countdown 3          00:31.919–00:32.361  00:31.919 countdown shows 3
+Q2 countdown 2          00:33.017–00:33.432  00:33.017 countdown shows 2
+Q2 countdown 1          00:34.065–00:34.447  00:34.065 countdown shows 1; ring empties at 00:34.447
+Q2 'correct answer'     00:35.135–00:35.833  (ring stays empty until the answer)
+Q2 answer reveal        00:36.164–00:36.941  00:36.164 'Sher Khan' green + ✓ + 'సరైన సమాధానం!'
+
+[QUESTION 3 – POKIRI]  cut to q3.jpg at 00:37.357
+Q3 intro                00:37.357–00:38.476  00:37.357 screenshot + 'QUESTION 3/5' + movie name
+Q3 question             00:38.954–00:41.752  00:38.954 question text + options A–D
+Q3 5-sec prompt         00:42.146–00:42.788  (options stay on screen)
+Q3 countdown 5          00:43.380–00:43.735  00:43.380 countdown shows 5 (ring starts)
+Q3 countdown 4          00:44.297–00:44.840  00:44.297 countdown shows 4
+Q3 countdown 3          00:45.415–00:45.831  00:45.415 countdown shows 3
+Q3 countdown 2          00:46.487–00:46.926  00:46.487 countdown shows 2
+Q3 countdown 1          00:47.531–00:47.906  00:47.531 countdown shows 1; ring empties at 00:47.906
+Q3 'correct answer'     00:48.482–00:49.222  (ring stays empty until the answer)
+Q3 answer reveal        00:49.639–00:50.170  00:49.639 'Pasupathy' green + ✓ + 'సరైన సమాధానం!'
+
+[QUESTION 4 – RANGASTHALAM]  cut to q4.jpg at 00:50.528
+Q4 intro                00:50.528–00:51.833  00:50.528 screenshot + 'QUESTION 4/5' + movie name
+Q4 question             00:52.099–00:55.094  00:52.099 question text + options A–D
+Q4 5-sec prompt         00:55.403–00:56.042  (options stay on screen)
+Q4 countdown 5          00:56.613–00:57.029  00:56.613 countdown shows 5 (ring starts)
+Q4 countdown 4          00:57.555–00:58.209  00:57.555 countdown shows 4
+Q4 countdown 3          00:58.707–00:59.273  00:58.707 countdown shows 3
+Q4 countdown 2          00:59.840–01:00.347  00:59.840 countdown shows 2
+Q4 countdown 1          01:00.948–01:01.413  01:00.948 countdown shows 1; ring empties at 01:01.413
+Q4 'correct answer'     01:01.939–01:02.632  (ring stays empty until the answer)
+Q4 answer reveal        01:02.998–01:04.159  01:02.998 'Phanindra Bhupathi' green + ✓ + 'సరైన సమాధానం!'
+
+[QUESTION 5 – ARUNDHATI]  cut to q5.jpg at 01:04.453
+Q5 intro                01:04.453–01:05.559  01:04.453 screenshot + 'QUESTION 5/5' + movie name
+Q5 question             01:05.748–01:09.173  01:05.748 question text + options A–D
+Q5 5-sec prompt         01:09.559–01:11.230  (options stay on screen)
+Q5 countdown 5          01:11.447–01:11.870  01:11.447 countdown shows 5 (ring starts)
+Q5 countdown 4          01:12.380–01:12.953  01:12.380 countdown shows 4
+Q5 countdown 3          01:13.478–01:13.962  01:13.478 countdown shows 3
+Q5 countdown 2          01:14.664–01:15.054  01:14.664 countdown shows 2
+Q5 countdown 1          01:15.741–01:16.172  01:15.741 countdown shows 1; ring empties at 01:16.172
+Q5 'correct answer'     01:16.690–01:17.357  (ring stays empty until the answer)
+Q5 answer reveal        01:17.825–01:18.219  01:17.825 'Anwar' green + ✓ + 'సరైన సమాధానం!'
+
+[FINAL SCORE]  cut at 01:18.497
+Score intro             01:18.497–01:19.809  01:18.497 '🏆 మీ స్కోర్ ఎంత?' + thumbnails
+5 correct               01:20.343–01:23.220  01:20.343 row '5/5'
+EXCELLENT               01:23.495–01:25.145  01:23.495 'EXCELLENT – అదిరిపోయింది! 🔥' (green)
+4 → GREAT               01:25.656–01:26.924  01:25.656 row '4/5 GREAT – అద్భుతం!'
+3 → GOOD                01:27.156–01:28.302  01:27.156 row '3/5 GOOD – బాగుంది!'
+2 → BAD                 01:28.614–01:29.921  01:28.614 row '2/5 BAD – బాగోలేదు!'
+0–1                     01:30.290–01:32.122  01:30.290 row '0–1/5'
+ఇంకా ప్రాక్టీస్ చేయాలి  01:32.281–01:33.388  01:32.281 'KEEP PRACTICING! ఇంకా ప్రాక్టీస్ చేయాలి!'
+
+[ENDING CTA]  cut at 01:33.713
+Comment prompt          01:33.713–01:35.938  01:33.713 'మీ స్కోర్ ఎంత వచ్చిందో కామెంట్ చేయండి! 👇'
+Challenge friends       01:36.104–01:39.948  01:36.104 'మీ ఫ్రెండ్స్ ... టెస్ట్ చేయండి! 🔥', then SUBSCRIBE/FOLLOW
+Video end                                  01:41.500 (last word ends 01:39.948; fade out last 0.3 s)
+
+RAW SPEECH SEGMENTS (start–end, Whisper transcript as heard; Whisper writes Telugu speech in mixed scripts)
+------------------------------------------------------------------------------------------------
+00:00.000–00:01.794  मेरு निज्यंगा TFI बानिसा?
+00:02.271–00:05.412  5 కారుటు లో పిర్లు చపాగికికి మికి తిర్గు లో
+00:05.877–00:06.168  Tudam.
+00:06.383–00:07.741  में सिनिमा नालेज अन्तोन्दो
+00:08.058–00:09.096  मुददडि प्रश्ण
+00:09.455–00:09.561  ប ប ប ប
+00:09.711–00:12.310  अथटडू सिनिमालो सोनू सूद् पात्र पेर एविटि?
+00:12.691–00:15.409  में समाधन चप्टान कि मेंकु 5 सेकन्ल समयम।
+00:15.944–00:16.408  आईदू
+00:16.992–00:17.518  4
+00:18.045–00:18.474  मूडू
+00:19.023–00:19.461  रिंडू
+00:20.018–00:20.399  ओकटी
+00:21.032–00:21.645  करक्ट अंसर
+00:21.938–00:22.628  मल्लி
+00:22.986–00:24.061  RENDAVA PRASHNA
+00:24.494–00:27.845  मगधीरा सिनिमालो स्रीहरी पोषिन्चिना योधुदि पेरे यूंटि
+00:28.422–00:29.397  फास्त्गान्सर् चेपण्डि
+00:29.564–00:30.420  5
+00:30.870–00:31.412  4
+00:31.919–00:32.361  मूडू
+00:33.017–00:33.432  रंडू
+00:34.065–00:34.447  उकती
+00:35.135–00:35.833  करेक्ट अंसर
+00:36.164–00:36.941  शेरकान
+00:37.357–00:38.476  ಮೂಡಾವ ಪ್ಷನಾ
+00:38.954–00:41.752  पोकिरी सिनिमालो आशिष विध्यार्दि पात्र पेरेमिटि
+00:42.146–00:42.788  में आथरे एंटी?
+00:43.042–00:43.191  
+00:43.380–00:43.735  5
+00:44.297–00:44.840  नालगु
+00:45.415–00:45.831  मूडू
+00:46.487–00:46.926  रिंडू
+00:47.531–00:47.906  ओकटी
+00:48.482–00:49.222  Correct answer?
+00:49.639–00:50.170  पसुपति
+00:50.528–00:51.833  नालगव प्रष्ण
+00:52.099–00:55.094  रंगस्थलं सिनिमा लो जगपति बाबु पात्र पेर येमिटि?
+00:55.403–00:56.042  इदि मेंको दिल्सा?
+00:56.613–00:57.029  AIDU
+00:57.555–00:58.209  4
+00:58.707–00:59.273  मूडू
+00:59.840–01:00.347  रिंडू
+01:00.948–01:01.413  वोकती
+01:01.939–01:02.632  करेक्टांसर
+01:02.998–01:04.159  पाणिंद्र भूपति
+01:04.453–01:05.559  ईका चिवरी प्रश्ना
+01:05.748–01:09.173  अरुन्धती सिनिमालो सायाजी शिन्दे पात्र पेरेमिती
+01:09.559–01:11.230  इसे मीकु चिवरी चान्स
+01:11.447–01:11.870  5
+01:12.380–01:12.953  4
+01:13.478–01:13.962  
+01:14.664–01:15.054  रिंडू
+01:15.741–01:16.172  वकती
+01:16.690–01:17.357  Correct answer?
+01:17.825–01:18.219  अन्वर
+01:18.497–01:19.809  इका मी स्कोर जूसकुछकुणडि
+01:20.343–01:23.220  5 प्रश्निल कु 5 सरेन समाधनाल चेपते
+01:23.495–01:25.145  Excellent! अधिरीपोईन्दी!
+01:25.656–01:26.924  नालुगु वस्ते ग्रेट्
+01:27.156–01:28.302  मूदु वस्ते गूट।
+01:28.614–01:29.921  रिंडू वस्ते बाड।
+01:30.290–01:32.122  सुन्ना लेडा उक्कटि वस्ते
+01:32.281–01:33.388  इंका प्राक्तिस चेयाली
+01:33.713–01:35.938  मीकु इन्नी मार्कलो चाया, कौमेंट चेएन्डि
+01:36.104–01:39.948  मी friends निज़वाना TFI बानिसूलो कादो वाल्ला कुड़ा इचालेंज एपने
