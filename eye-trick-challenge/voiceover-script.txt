@@ -1,0 +1,68 @@
+EYE TRICK CHALLENGE – కళ్లకు సవాల్!
+Voice-over script (English + Telugu) — timestamps match out/eye-trick-challenge.mp4
+Video: 50.0 s, 30 fps, completely silent. Record in CapCut and align to the cues below.
+Scenes cross-fade for 0.5 s, so each scene starts 0.5 s before the previous one ends.
+
+Tip: the countdown numbers change exactly on whole seconds (e.g. Q1: 5 at 0:05, 4 at 0:06 ...).
+Keep quiet (or count along) during the countdown so viewers can think.
+
+──────────────────────────────────────────────────────────────
+[0:00 – 0:05]  INTRO / HOOK
+  On screen: EYE TRICK CHALLENGE 👀 / కళ్లకు సవాల్! / 5 QUESTIONS. 1 CHALLENGE.
+  EN: "Think you have sharp eyes? Prove it! Answer all 5 challenges and test your vision!"
+  TE: "నీ కళ్లు చాలా షార్ప్ అనుకుంటున్నావా? అయితే నిరూపించు! ఈ 5 ఛాలెంజ్‌లకు సమాధానం చెప్పు!"
+
+──────────────────────────────────────────────────────────────
+[0:04.5 – 0:05]  QUESTION 1 appears
+  EN: "Question one: Duck or rabbit?"
+  TE: "బాతా? కుందేలునా?"
+[0:05 – 0:10]  COUNTDOWN 5 – 4 – 3 – 2 – 1
+[0:10 – 0:12.5]  ANSWER
+  EN: "Both! One image. Two different interpretations."
+  TE: "రెండూ! ఒకే చిత్రం... రెండు రకాలుగా కనిపిస్తుంది!"
+
+──────────────────────────────────────────────────────────────
+[0:12 – 0:12.5]  QUESTION 2 appears
+  EN: "Which line is longer?"
+  TE: "ఏ గీత పొడవుగా ఉంది?"
+[0:12.5 – 0:17.5]  COUNTDOWN 5 – 4 – 3 – 2 – 1
+[0:17.5 – 0:20]  ANSWER
+  EN: "Both are equal! The arrow-like ends trick your perception."
+  TE: "రెండూ సమానమే! బాణం లాంటి చివరి ఆకారాలు మన కళ్లను మోసం చేస్తాయి!"
+
+──────────────────────────────────────────────────────────────
+[0:19.5 – 0:20]  QUESTION 3 appears
+  EN: "Can this triangle exist?"
+  TE: "ఈ త్రిభుజం నిజంగా సాధ్యమేనా?"
+[0:20 – 0:25]  COUNTDOWN 5 – 4 – 3 – 2 – 1
+[0:25 – 0:27.5]  ANSWER
+  EN: "Impossible object! It looks three-dimensional, but its connections cannot form one consistent solid object."
+  TE: "అసాధ్యమైన ఆకారం! ఇది 3D ఆకారంలా కనిపిస్తుంది. కానీ దీని భాగాలు ఒకే నిజమైన ఘన వస్తువుగా కలవలేవు!"
+
+──────────────────────────────────────────────────────────────
+[0:27 – 0:27.5]  QUESTION 4 appears
+  EN: "How many faces can you find?"
+  TE: "ఎన్ని ముఖాలను గుర్తించగలరు?"
+[0:27.5 – 0:32.5]  COUNTDOWN 5 – 4 – 3 – 2 – 1
+[0:32.5 – 0:35]  ANSWER
+  EN: "Count again! Look carefully. Some faces are hidden in the branches and trunk."
+  TE: "మళ్లీ లెక్కించండి! జాగ్రత్తగా చూడండి. కొన్ని ముఖాలు కొమ్మల్లో, చెట్టు కాండంలో దాగి ఉన్నాయి!"
+
+──────────────────────────────────────────────────────────────
+[0:34.5 – 0:35]  QUESTION 5 appears
+  EN: "Can you see grey spots?"
+  TE: "బూడిద రంగు చుక్కలు కనిపిస్తున్నాయా?"
+[0:35 – 0:40]  COUNTDOWN 5 – 4 – 3 – 2 – 1
+[0:40 – 0:42.5]  ANSWER
+  EN: "No grey spots! The grey spots are an optical illusion created by how your visual system processes the grid."
+  TE: "నిజమైన బూడిద రంగు చుక్కలు లేవు! గ్రిడ్‌ను మన కంటి చూపు వ్యవస్థ ప్రాసెస్ చేసే విధానం వల్ల బూడిద చుక్కలు కనిపించినట్లు అనిపిస్తుంది!"
+
+──────────────────────────────────────────────────────────────
+[0:42 – 0:47]  FINAL SCORE REVEAL (rows appear one by one)
+  EN: "Your score — final reveal! Zero to one: keep practicing. Two: bad. Three: good. Four: great. Five: excellent!"
+  TE: "మీ స్కోర్! సున్నా నుంచి ఒకటి: ఇంకా ప్రాక్టీస్ చేయాలి! రెండు: బాగోలేదు! మూడు: బాగుంది! నాలుగు: అద్భుతం! ఐదు: అదిరిపోయింది!"
+
+──────────────────────────────────────────────────────────────
+[0:46.5 – 0:50]  CTA (fades to black at the end)
+  TE: "మీ స్కోర్ ఎంత? కామెంట్ చేయండి! మోసం చేయకండి!"
+  EN: "What's your score? Comment below!"

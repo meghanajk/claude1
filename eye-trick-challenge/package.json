@@ -1,0 +1,24 @@
+{
+  "name": "eye-trick-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EYE TRICK CHALLENGE – కళ్లకు సవాల్! Bilingual optical-illusion quiz YouTube Short (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "process-images": "python3 scripts/process_images.py",
+    "render": "remotion render EyeTrickChallenge out/eye-trick-challenge.mp4 --codec=h264 --muted --crf=16 --pixel-format=yuv420p --image-format=png",
+    "stills": "node scripts/stills.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-telugu": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@remotion/cli": "^4.0.548",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "typescript": "^5.9.3"
+  }
+}
