@@ -1,3 +1,4 @@
+// env PAGE=sync.html TL=timeline.json to drive the page from a voice-over timeline
 // usage: node render.js preview <t1,t2,...> <outdir>   |   node render.js video <out.mp4>
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -6,7 +7,11 @@ const path = require('path');
   const [mode, a, b] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.resolve(__dirname, '../quiz.html'));
+  await page.goto('file://' + path.resolve(__dirname, '..', process.env.PAGE || 'quiz.html'));
+  if (process.env.TL) {               // timeline built from the voice-over analysis
+    const tl = JSON.parse(require('fs').readFileSync(process.env.TL, 'utf8'));
+    await page.evaluate(tl => { window.TL = tl; window.TOTAL = tl.total; }, tl);
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
   const total = await page.evaluate(() => window.TOTAL);
