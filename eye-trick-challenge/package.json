@@ -1,0 +1,21 @@
+{
+  "name": "eye-trick-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts EyeTrickChallenge out/eye-trick-challenge.mp4 --codec=h264 --muted",
+    "still": "remotion still src/index.ts EyeTrickChallenge"
+  },
+  "dependencies": {
+    "@fontsource/anek-telugu": "^5.3.0",
+    "@remotion/cli": "^4.0.548",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
