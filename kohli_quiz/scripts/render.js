@@ -8,10 +8,10 @@ const fs = require('fs');
   const FPS = 30;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.resolve(__dirname, '../quiz.html'));
+  await p.goto('file://' + path.resolve(__dirname, '../' + (process.env.PAGE || 'quiz.html')));
   await p.evaluate(() => document.fonts.ready);
   const dur = await p.evaluate(() => DURATION);
-  fs.writeFileSync(path.resolve(__dirname, '../cues.json'), JSON.stringify(await p.evaluate(() => CUES)));
+  if (await p.evaluate(() => typeof CUES !== 'undefined')) fs.writeFileSync(path.resolve(__dirname, '../cues.json'), JSON.stringify(await p.evaluate(() => CUES)));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const N = Math.round(dur * FPS);

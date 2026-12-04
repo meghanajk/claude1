@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<title>Virat Kohli Fan Quiz – voice-over sync</title>
+<style>
+@font-face { font-family: "TeluguBold"; font-weight: 700; src: url(fonts/noto-sans-telugu-telugu-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "TeluguBold"; font-weight: 800; src: url(fonts/noto-sans-telugu-telugu-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "TeluguBold"; font-weight: 700; src: url(fonts/noto-sans-telugu-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013, U+2014; }
+@font-face { font-family: "TeluguBold"; font-weight: 800; src: url(fonts/noto-sans-telugu-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013, U+2014; }
+
+:root { --bg: #111214; --panel: #1b1c1f; --line: #34363b; --red: #d71920; --green: #1f9d4c; --gold: #d4a63a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+body { font-family: "TeluguBold", "Noto Color Emoji", sans-serif; color: #fff; font-weight: 700; }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.on { display: block; }
+
+/* photo block */
+.photo { position: absolute; left: 0; top: 0; width: 1080px; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; }
+.photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(17,18,20,0) 55%, rgba(17,18,20,.85) 88%, var(--bg) 100%); }
+
+/* hook */
+#hook .photo { height: 1140px; }
+#hook .text { position: absolute; left: 70px; right: 70px; top: 1110px; }
+.hook1 { font-size: 64px; line-height: 1.42; font-weight: 800; }
+.hook1 b { color: var(--red); font-weight: 800; }
+.hook2 { margin-top: 44px; font-size: 52px; line-height: 1.4; padding-left: 26px; border-left: 8px solid var(--red); }
+
+/* question */
+#q .photo { height: 720px; }
+.qtag { position: absolute; left: 70px; top: 690px; background: var(--red); padding: 10px 26px 12px; font-size: 38px; font-weight: 800; letter-spacing: .5px; }
+.qtext { position: absolute; left: 70px; right: 70px; top: 780px; font-size: 58px; line-height: 1.42; font-weight: 800; }
+.opts { position: absolute; left: 70px; width: 880px; top: 1090px; }
+.opt { position: relative; height: 112px; margin-bottom: 22px; background: var(--panel); border: 3px solid var(--line);
+  display: flex; align-items: center; font-size: 50px; transform-origin: 50% 50%; }
+.opt .k { width: 106px; height: 100%; display: flex; align-items: center; justify-content: center; background: #26282c;
+  border-right: 3px solid var(--line); font-size: 46px; font-weight: 800; margin-right: 34px; }
+.opt.right { background: var(--green); border-color: #3cc46f; }
+.opt.right .k { background: #167a3a; border-color: #3cc46f; }
+.timer { position: absolute; right: 70px; top: 560px; width: 150px; height: 150px; }
+.timer svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.timer .n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 800; }
+.timer .disc { position: absolute; inset: 8px; border-radius: 50%; background: rgba(17,18,20,.88); }
+
+/* score */
+#score .photo { height: 620px; }
+.stitle { position: absolute; left: 70px; right: 70px; top: 560px; font-size: 76px; font-weight: 800; color: var(--gold); }
+.ssub { position: absolute; left: 70px; right: 70px; top: 680px; font-size: 48px; line-height: 1.4; }
+.table { position: absolute; left: 70px; width: 880px; top: 860px; }
+.row { display: flex; height: 112px; margin-bottom: 18px; background: var(--panel); border: 3px solid var(--line); align-items: center; font-size: 44px; }
+.row .c { width: 140px; height: 100%; display: flex; align-items: center; justify-content: center; background: #26282c; border-right: 3px solid var(--line); font-size: 48px; font-weight: 800; margin-right: 34px; }
+.row.top { border-color: var(--gold); font-size: 41px; white-space: nowrap; }
+.row.top .c { background: var(--gold); color: #111; border-color: var(--gold); }
+
+/* final */
+#final .photo { height: 1180px; }
+#final .text { position: absolute; left: 70px; right: 70px; top: 1120px; }
+.f1 { font-size: 64px; line-height: 1.42; font-weight: 800; }
+.f2 { margin-top: 52px; display: inline-block; background: var(--red); padding: 18px 34px 22px; font-size: 54px; font-weight: 800; }
+.hide { visibility: hidden; }
+.f3 { margin-top: 40px; font-size: 44px; line-height: 1.4; color: #d9d9d9; }
+</style>
+</head>
+<body>
+<section class="scene" id="hook">
+  <div class="photo"><img id="hookimg" src="photos/trophy.jpg" style="object-position: 30% 50%"></div>
+  <div class="text">
+    <div class="hook1" id="h1">మీరు <b>విరాట్ కోహ్లీ</b>కి ఎంత పెద్ద ఫ్యానో ఈ 5 ప్రశ్నలతో నిరూపించుకోండి! 🏏🔥</div>
+    <div class="hook2" id="h2">నిజమైన కోహ్లీ ఫ్యాన్ అయితే 5కి 5 చెప్పాల్సిందే! 👑</div>
+  </div>
+</section>
+<section class="scene" id="q">
+  <div class="photo"><img id="qimg"></div>
+  <div class="timer" id="timer"><div class="disc"></div>
+    <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="#3a3c41" stroke-width="8"/>
+      <circle id="arc" cx="75" cy="75" r="68" fill="none" stroke="#d71920" stroke-width="8" stroke-dasharray="427.26" stroke-dashoffset="0"/></svg>
+    <div class="n" id="tn">5</div></div>
+  <div class="qtag" id="qtag"></div>
+  <div class="qtext" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+</section>
+<section class="scene" id="score">
+  <div class="photo"><img src="photos/trophy.jpg" style="object-position: 30% 40%"></div>
+  <div class="stitle">🏆 YOUR SCORE</div>
+  <div class="ssub">మీరు ఎన్ని ప్రశ్నలకు సరిగ్గా సమాధానం చెప్పారు?</div>
+  <div class="table" id="table">
+    <div class="row"><div class="c">0–1</div>ఇంకా ప్రాక్టీస్ చేయాలి!</div>
+    <div class="row"><div class="c">2</div>BAD – బాగోలేదు!</div>
+    <div class="row"><div class="c">3</div>GOOD – బాగుంది!</div>
+    <div class="row"><div class="c">4</div>GREAT – అద్భుతం!</div>
+    <div class="row top"><div class="c">5</div>EXCELLENT – అదిరిపోయింది! 👑🔥</div>
+  </div>
+</section>
+<section class="scene" id="final">
+  <div class="photo"><img src="photos/jump.jpg" style="object-position: 50% 40%"></div>
+  <div class="text">
+    <div class="f1">5కి 5 వచ్చాయా? నువ్వే అసలైన కోహ్లీ ఫ్యాన్! 👑</div>
+    <div class="f2" id="f2">మీ స్కోర్ కామెంట్ చేయండి! ❤️</div>
+    <div class="f3" id="f3">మరిన్ని క్రికెట్ క్విజ్‌ల కోసం ఫాలో అవ్వండి</div>
+  </div>
+</section>
+<script src="timeline.js"></script>
+<script>
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const fade = (t, at, d = 0.2) => clamp((t - at) / d, 0, 1);
+const L = "ABCD";
+let curQ = -1;
+function show(id) { document.querySelectorAll(".scene").forEach(s => s.classList.toggle("on", s.id === id)); }
+function zoom(img, p) { img.style.transform = `scale(${1 + 0.04 * clamp(p, 0, 1)})`; }
+function buildQ(i) {
+  const d = TL.questions[i], img = document.getElementById("qimg");
+  img.src = d.img; img.style.objectPosition = d.pos;
+  document.getElementById("qtag").textContent = `ప్రశ్న ${i + 1} / 5`;
+  document.getElementById("qtext").textContent = d.q;
+  document.getElementById("opts").innerHTML =
+    d.o.map((t, k) => `<div class="opt"><div class="k">${L[k]}</div><span>${t}</span></div>`).join("");
+  curQ = i;
+}
+window.DURATION = TL.duration;
+window.render = function (t) {
+  const Qs = TL.questions;
+  if (t < Qs[0].start) {                       // hook
+    show("hook");
+    const img = document.getElementById("hookimg"), alt = t >= TL.hook.cut;
+    const want = alt ? "photos/virat18.jpg" : "photos/trophy.jpg";
+    if (!img.src.endsWith(want)) { img.src = want; img.style.objectPosition = alt ? "50% 20%" : "30% 50%"; }
+    zoom(img, alt ? (t - TL.hook.cut) / 4 : t / TL.hook.cut);
+    document.getElementById("h1").style.opacity = fade(t, TL.hook.line1);
+    document.getElementById("h2").style.opacity = fade(t, TL.hook.line2);
+    return;
+  }
+  if (t < TL.score.start) {                    // questions
+    let i = Qs.length - 1; while (t < Qs[i].start) i--;
+    const d = Qs[i], end = i + 1 < Qs.length ? Qs[i + 1].start : TL.score.start;
+    show("q"); if (curQ !== i) buildQ(i);
+    zoom(document.getElementById("qimg"), (t - d.start) / (end - d.start));
+    document.getElementById("qtext").style.opacity = fade(t, d.qtext);
+    document.querySelectorAll(".opt").forEach((el, k) => {
+      el.style.opacity = fade(t, d.opts[k]);
+      const right = t >= d.reveal && k === d.a;
+      el.classList.toggle("right", right);
+      el.style.transform = right ? `scale(${1 + 0.04 * Math.sin(Math.PI * clamp((t - d.reveal) / 0.35, 0, 1))})` : "none";
+    });
+    // countdown: each number switches exactly when it is spoken
+    const timer = document.getElementById("timer"), cd = d.count, ringEnd = cd[4] + 0.8;
+    let n = 5; for (let k = 0; k < 5; k++) if (t >= cd[k]) n = 5 - k;
+    document.getElementById("tn").textContent = n;
+    document.getElementById("arc").style.strokeDashoffset = (427.26 * clamp((t - cd[0]) / (ringEnd - cd[0]), 0, 1)).toFixed(2);
+    timer.style.opacity = t < d.prompt ? 0 : (t < d.reveal ? fade(t, d.prompt) : 0);
+    return;
+  }
+  if (t < TL.final.start) {                    // score
+    show("score");
+    zoom(document.querySelector("#score img"), (t - TL.score.start) / 12);
+    document.querySelectorAll("#table .row").forEach((el, k) => el.style.opacity = fade(t, TL.score.rows[k]));
+    return;
+  }
+  show("final");                               // ending
+  zoom(document.querySelector("#final img"), (t - TL.final.start) / 7);
+  document.getElementById("f2").style.opacity = fade(t, TL.final.comment);
+  document.getElementById("f3").style.opacity = fade(t, TL.final.follow);
+};
+render(0);
+</script>
+</body>
+</html>
