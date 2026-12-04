@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Te;font-weight:700;src:url(fonts/fontsource-noto-sans-telugu-5.3.0/files/noto-sans-telugu-telugu-700-normal.woff2)}
+@font-face{font-family:Te;font-weight:800;src:url(fonts/fontsource-noto-sans-telugu-5.3.0/files/noto-sans-telugu-telugu-800-normal.woff2)}
+@font-face{font-family:Te;font-weight:900;src:url(fonts/fontsource-noto-sans-telugu-5.3.0/files/noto-sans-telugu-telugu-900-normal.woff2)}
+@font-face{font-family:Te;font-weight:700;src:url(fonts/fontsource-noto-sans-telugu-5.3.0/files/noto-sans-telugu-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013,U+2014}
+@font-face{font-family:Te;font-weight:800;src:url(fonts/fontsource-noto-sans-telugu-5.3.0/files/noto-sans-telugu-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2013,U+2014}
+@font-face{font-family:Te;font-weight:900;src:url(fonts/fontsource-noto-sans-telugu-5.3.0/files/noto-sans-telugu-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2013,U+2014}
+@font-face{font-family:Osw;font-weight:500;src:url(fonts/fontsource-oswald-5.3.0/files/oswald-latin-500-normal.woff2)}
+@font-face{font-family:Osw;font-weight:700;src:url(fonts/fontsource-oswald-5.3.0/files/oswald-latin-700-normal.woff2)}
+:root{--red:#d7262e;--gold:#c9a24a;--green:#1f9b4c;--bg:#111214;--card:#1b1c1f;--line:#34363b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:Te,'Noto Color Emoji',sans-serif;color:#fff}
+.emo{font-family:'Noto Color Emoji'}
+.scene{position:absolute;inset:0;display:none;background:linear-gradient(#141518,#0c0d0e)}
+.photo{position:absolute;left:0;top:0;width:1080px;overflow:hidden;background:#000}
+.photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 35%}
+.photo:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(12,13,14,.85) 0,rgba(12,13,14,.55) 120px,rgba(12,13,14,0) 260px,rgba(12,13,14,0) 62%,#0e0f10 100%)}
+.hdr{position:absolute;left:70px;top:78px;display:flex;align-items:center;gap:18px;z-index:5;
+  font:500 34px/1 Osw;letter-spacing:3px;text-transform:uppercase}
+.hdr i{display:block;width:8px;height:44px;background:var(--red)}
+.hdr span{color:#cfcfcf}
+.hdr b{font-weight:700;color:#fff}
+/* question scene */
+.qnum{position:absolute;left:70px;top:640px;display:flex;align-items:flex-end;gap:14px;z-index:4}
+.qnum .n{background:var(--red);font:700 104px/1 Osw;padding:10px 26px 14px}
+.qnum .of{font:500 44px/1 Osw;color:#bdbdbd;padding-bottom:12px}
+.timer{position:absolute;right:120px;top:612px;width:150px;height:150px;z-index:4}
+.timer svg{position:absolute;inset:0}
+.timer .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 84px/1 Osw}
+.qbody{position:absolute;left:70px;top:800px;width:870px}
+.qtext{font-weight:800;font-size:50px;line-height:1.5;min-height:225px}
+.opts{margin-top:26px;display:flex;flex-direction:column;gap:20px}
+.opt{position:relative;display:flex;align-items:center;height:104px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.opt .fill{position:absolute;inset:0;background:var(--green);transform-origin:left;transform:scaleX(0)}
+.opt .l{position:relative;width:100px;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2b30;font:700 50px/1 Osw}
+.opt .t{position:relative;padding-left:32px;font-weight:700;font-size:46px}
+.opt .ok{position:absolute;right:34px;font:700 50px/1 Osw;opacity:0}
+.bar{margin-top:30px;height:10px;background:#26272b}
+.bar div{height:100%;background:var(--red);transform-origin:left}
+.ans{margin-top:22px;font-weight:700;font-size:38px;color:#7fd99f;opacity:0}
+/* hook */
+.hook .txt{position:absolute;left:70px;right:70px;top:1090px}
+.big{font-weight:900;font-size:68px;line-height:1.45}
+.red{color:#ff4a4f}.gold{color:var(--gold)}
+.rule{width:120px;height:8px;background:var(--red);margin-bottom:38px}
+/* score */
+.sc-title{font:700 92px/1 Osw;letter-spacing:3px;color:var(--gold)}
+.sc-sub{font-weight:800;font-size:44px;line-height:1.45;margin:22px 0 34px}
+.row{display:flex;height:96px;margin-bottom:14px;background:var(--card);border:2px solid var(--line);align-items:center}
+.row .k{width:170px;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2b30;font:700 48px/1 Osw}
+.row .r{padding-left:32px;font-weight:800;font-size:42px}
+.row.top{border-color:var(--gold)}.row.top .k{background:var(--gold);color:#111}
+.cta{display:inline-block;margin-top:46px;background:var(--red);padding:18px 38px;font-weight:800;font-size:50px}
+</style></head><body>
+
+<section class="scene hook" id="hook1">
+  <div class="photo" style="height:1060px"><img src="photos/fists_2024.jpg" style="object-position:50% 20%"></div>
+  <div class="txt"><div class="rule"></div>
+    <div class="big">మీరు <span class="red">హార్దిక్ పాండ్యాకు</span> ఎంత పెద్ద ఫ్యానో ఈ 5 ప్రశ్నలతో నిరూపించుకోండి! <span class="emo">🔥</span></div></div>
+</section>
+<section class="scene hook" id="hook2">
+  <div class="photo" style="height:1060px"><img src="photos/ct2025_trophy.jpg" style="object-position:50% 30%"></div>
+  <div class="txt"><div class="rule"></div>
+    <div class="big">నిజమైన హార్దిక్ ఫ్యాన్ అయితే <span class="gold">5కి 5</span> చెప్పగలరా? <span class="emo">👑</span></div></div>
+</section>
+
+<section class="scene" id="score">
+  <div class="photo" style="height:640px"><img src="photos/ct2025_trophy.jpg" style="object-position:50% 22%"></div>
+  <div style="position:absolute;left:70px;right:70px;top:610px">
+    <div class="sc-title"><span class="emo">🏆</span> YOUR SCORE</div>
+    <div class="sc-sub">మీరు ఎన్ని ప్రశ్నలకు సరిగ్గా సమాధానం చెప్పారు?</div>
+    <div class="row"><div class="k">0–1</div><div class="r">ఇంకా ప్రాక్టీస్ చేయాలి!</div></div>
+    <div class="row"><div class="k">2</div><div class="r">BAD – బాగోలేదు!</div></div>
+    <div class="row"><div class="k">3</div><div class="r">GOOD – బాగుంది!</div></div>
+    <div class="row"><div class="k">4</div><div class="r">GREAT – అద్భుతం!</div></div>
+    <div class="row top"><div class="k">5</div><div class="r">EXCELLENT – అదిరిపోయింది! <span class="emo">🔥</span></div></div>
+  </div>
+</section>
+
+<section class="scene hook" id="final">
+  <div class="photo" style="height:1060px"><img src="photos/pmo_2024wc.jpg" style="object-position:60% 18%"></div>
+  <div class="txt"><div class="rule"></div>
+    <div class="big"><span class="gold">5కి 5</span> వచ్చాయా?<br>నువ్వే అసలైన హార్దిక్ ఫ్యాన్! <span class="emo">👑</span></div>
+    <div class="cta">మీ స్కోర్ కామెంట్ చేయండి! <span class="emo">❤️</span></div></div>
+</section>
+
+<div class="hdr" id="hdr"><i></i><b>Hardik Pandya</b><span>· The Clutch All-Rounder</span></div>
+
+<script>
+const Q = [
+ {q:"హార్దిక్ పాండ్యా తన టెస్ట్ అరంగేట్ర మ్యాచ్‌లో తొలి ఇన్నింగ్స్‌లో ఎన్ని పరుగులు చేశాడు?",
+  o:["50","108","177","93"],a:0,img:"icc_profile.jpg",pos:"50% 12%"},
+ {q:"హార్దిక్ పాండ్యా తన తొలి T20 అంతర్జాతీయ మ్యాచ్‌ను ఏ దేశంపై ఆడాడు?",
+  o:["ఇంగ్లాండ్","ఆస్ట్రేలియా","శ్రీలంక","న్యూజిలాండ్"],a:1,img:"finger_up.jpg",pos:"42% 30%"},
+ {q:"టెస్ట్ క్రికెట్‌లో హార్దిక్ పాండ్యా తన తొలి సెంచరీ ఏ జట్టుపై సాధించాడు?",
+  o:["ఆస్ట్రేలియా","ఇంగ్లాండ్","శ్రీలంక","దక్షిణాఫ్రికా"],a:2,img:"iconic_pose.jpg",pos:"50% 30%"},
+ {q:"2024 T20 ప్రపంచకప్ ఫైనల్‌లో చివరి ఓవర్‌లో దక్షిణాఫ్రికా విజయానికి ఎన్ని పరుగులు కావాల్సి ఉన్నాయి?",
+  o:["12","16","18","20"],a:1,img:"pmo_2024wc.jpg",pos:"60% 16%"},
+ {q:"హార్దిక్ పాండ్యా తన ODI అరంగేట్ర మ్యాచ్‌ను ఏ జట్టుపై ఆడాడు?",
+  o:["ఆస్ట్రేలియా","పాకిస్థాన్","న్యూజిలాండ్","ఇంగ్లాండ్"],a:2,img:"mi_bowling.jpg",pos:"50% 18%"},
+];
+const L = "ABCD";
+const R = 2*Math.PI*66;
+Q.forEach((d,i)=>{
+  const s=document.createElement('section'); s.className='scene'; s.id='q'+i;
+  s.innerHTML=`<div class="photo" style="height:800px"><img src="photos/${d.img}" style="object-position:${d.pos}"></div>
+   <div class="qnum"><div class="n">Q${i+1}</div><div class="of">/ 5</div></div>
+   <div class="timer"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="rgba(12,13,14,.82)" stroke="#3a3b40" stroke-width="9"/>
+     <circle class="ring" cx="75" cy="75" r="66" fill="none" stroke="#d7262e" stroke-width="9" stroke-dasharray="${R}" transform="rotate(-90 75 75)"/></svg><div class="v">5</div></div>
+   <div class="qbody"><div class="qtext">${d.q}</div>
+    <div class="opts">${d.o.map((o,k)=>`<div class="opt"><div class="fill"></div><div class="l">${L[k]}</div><div class="t">${o}</div>${k===d.a?'<div class="ok">✓</div>':''}</div>`).join('')}</div>
+    <div class="bar"><div></div></div>
+    <div class="ans">✓ సరైన సమాధానం: ${L[d.a]}. ${d.o[d.a]}</div></div>`;
+  document.body.insertBefore(s, document.getElementById('hdr'));
+});
+
+// ---- timeline (seconds) ----
+const HOOK1=2.6, HOOK_END=5.0, READ=2.0, COUNT=5.0, REVEAL=1.6, QLEN=READ+COUNT+REVEAL;
+const QEND=HOOK_END+5*QLEN, SCORE_END=QEND+6.5, TOTAL=SCORE_END+4.5;
+window.TOTAL=TOTAL;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id){document.querySelectorAll('.scene').forEach(s=>s.style.display=s.id===id?'block':'none');return document.getElementById(id);}
+function zoom(sc,p){sc.querySelector('.photo img').style.transform=`scale(${1+0.05*p})`;}
+function fadeUp(el,p){el.style.opacity=ease(p);el.style.transform=`translateY(${(1-ease(p))*24}px)`;}
+
+window.render=function(t){
+  if(t<HOOK_END){
+    const first=t<HOOK1, sc=show(first?'hook1':'hook2'), lt=first?t:t-HOOK1, len=first?HOOK1:HOOK_END-HOOK1;
+    zoom(sc,lt/len); fadeUp(sc.querySelector('.txt'),(lt-0.1)/0.35); return;
+  }
+  if(t<QEND){
+    const i=Math.floor((t-HOOK_END)/QLEN), lt=t-HOOK_END-i*QLEN, sc=show('q'+i);
+    zoom(sc,lt/QLEN);
+    fadeUp(sc.querySelector('.qtext'),lt/0.3);
+    sc.querySelectorAll('.opt').forEach((o,k)=>fadeUp(o,(lt-0.25-0.1*k)/0.3));
+    const c=lt-READ;                                   // countdown clock
+    const remain=cl(COUNT-c,0,COUNT);
+    const shown=c<0?5:Math.max(1,Math.ceil(COUNT-c-1e-9));
+    const tm=sc.querySelector('.timer');
+    tm.querySelector('.v').textContent=c>=COUNT?'✓':shown;
+    tm.querySelector('.v').style.fontSize=c>=COUNT?'72px':'84px';
+    tm.querySelector('.ring').style.strokeDashoffset=R*(1-remain/COUNT);
+    tm.querySelector('.ring').style.stroke=c>=COUNT?'#1f9b4c':'#d7262e';
+    sc.querySelector('.bar div').style.transform=`scaleX(${remain/COUNT})`;
+    const rv=c-COUNT;                                  // reveal only after countdown ends
+    const opt=sc.querySelectorAll('.opt')[Q[i].a];
+    opt.querySelector('.fill').style.transform=`scaleX(${rv<0?0:ease(rv/0.3)})`;
+    opt.querySelector('.l').style.background=rv<0?'':'rgba(0,0,0,.18)';
+    opt.style.borderColor=rv<0?'':'#2bc062';
+    opt.querySelector('.ok').style.opacity=rv<0?0:ease((rv-0.15)/0.25);
+    sc.querySelector('.bar').style.opacity=rv<0?1:0;
+    sc.querySelector('.ans').style.opacity=rv<0?0:ease((rv-0.2)/0.3);
+    return;
+  }
+  if(t<SCORE_END){
+    const lt=t-QEND, sc=show('score'); zoom(sc,lt/6.5);
+    fadeUp(sc.querySelector('.sc-title'),lt/0.3); fadeUp(sc.querySelector('.sc-sub'),(lt-0.2)/0.3);
+    sc.querySelectorAll('.row').forEach((r,k)=>fadeUp(r,(lt-0.6-0.25*k)/0.3)); return;
+  }
+  const lt=t-SCORE_END, sc=show('final'); zoom(sc,lt/4.5);
+  fadeUp(sc.querySelector('.big'),(lt-0.1)/0.35); fadeUp(sc.querySelector('.cta'),(lt-0.7)/0.35);
+};
+// cue list for the audio script
+window.cues=function(){const c=[];for(let i=0;i<5;i++){const s=HOOK_END+i*QLEN+READ;for(let k=0;k<5;k++)c.push({t:s+k,type:'tick'});c.push({t:s+COUNT,type:'reveal'});}return c;};
+render(0);
+</script></body></html>
