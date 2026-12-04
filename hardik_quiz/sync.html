@@ -54,18 +54,20 @@ body{font-family:Te,'Noto Color Emoji',sans-serif;color:#fff}
 .row .k{width:170px;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2b30;font:700 48px/1 Osw}
 .row .r{padding-left:32px;font-weight:800;font-size:42px}
 .row.top{border-color:var(--gold)}.row.top .k{background:var(--gold);color:#111}
+.kick{font-weight:800;font-size:44px;color:#cfcfcf;margin-bottom:14px}
+.follow{margin-top:30px;font-weight:700;font-size:42px;color:#e6e6e6}.follow b{font-family:Osw;color:var(--gold);letter-spacing:2px}
 .cta{display:inline-block;margin-top:46px;background:var(--red);padding:18px 38px;font-weight:800;font-size:50px}
 </style></head><body>
 
 <section class="scene hook" id="hook1">
   <div class="photo" style="height:1060px"><img src="photos/fists_2024.jpg" style="object-position:50% 20%"></div>
-  <div class="txt"><div class="rule"></div>
+  <div class="txt"><div class="rule"></div><div class="kick">హలో క్రికెట్ లవర్స్!</div>
     <div class="big">మీరు <span class="red">హార్దిక్ పాండ్యాకు</span> ఎంత పెద్ద ఫ్యానో ఈ 5 ప్రశ్నలతో నిరూపించుకోండి! <span class="emo">🔥</span></div></div>
 </section>
 <section class="scene hook" id="hook2">
   <div class="photo" style="height:1060px"><img src="photos/ct2025_trophy.jpg" style="object-position:50% 30%"></div>
   <div class="txt"><div class="rule"></div>
-    <div class="big">నిజమైన హార్దిక్ ఫ్యాన్ అయితే <span class="gold">5కి 5</span> చెప్పగలరా? <span class="emo">👑</span></div></div>
+    <div class="big">నిజమైన హార్దిక్ ఫ్యాన్ అయితే <span class="gold">5కి 5</span> సమాధానాలు చెప్పాల్సిందే! <span class="emo">👑</span></div></div>
 </section>
 
 <section class="scene" id="score">
@@ -82,26 +84,27 @@ body{font-family:Te,'Noto Color Emoji',sans-serif;color:#fff}
 </section>
 
 <section class="scene hook" id="final">
-  <div class="photo" style="height:1060px"><img src="photos/pmo_2024wc.jpg" style="object-position:60% 18%"></div>
+  <div class="photo" style="height:1060px"><img src="photos/fists_2024.jpg" style="object-position:50% 22%"></div>
   <div class="txt"><div class="rule"></div>
     <div class="big"><span class="gold">5కి 5</span> వచ్చాయా?<br>నువ్వే అసలైన హార్దిక్ ఫ్యాన్! <span class="emo">👑</span></div>
-    <div class="cta">మీ స్కోర్ కామెంట్ చేయండి! <span class="emo">❤️</span></div></div>
+    <div class="cta">మీ స్కోర్ కామెంట్ చేయండి! <span class="emo">❤️</span></div>
+    <div class="follow">మరిన్ని క్రికెట్ క్విజ్‌ల కోసం <b>FOLLOW</b> అవ్వండి</div></div>
 </section>
 
 <div class="hdr" id="hdr"><i></i><b>Hardik Pandya</b><span>· The Clutch All-Rounder</span></div>
 
 <script>
-const Q = [
- {q:"హార్దిక్ పాండ్యా తన టెస్ట్ అరంగేట్ర మ్యాచ్‌లో తొలి ఇన్నింగ్స్‌లో ఎన్ని పరుగులు చేశాడు?",
-  o:["50","108","177","93"],a:0,img:"icc_profile.jpg",pos:"50% 12%"},
- {q:"హార్దిక్ పాండ్యా తన తొలి T20 అంతర్జాతీయ మ్యాచ్‌ను ఏ దేశంపై ఆడాడు?",
-  o:["ఇంగ్లాండ్","ఆస్ట్రేలియా","శ్రీలంక","న్యూజిలాండ్"],a:1,img:"finger_up.jpg",pos:"42% 30%"},
- {q:"టెస్ట్ క్రికెట్‌లో హార్దిక్ పాండ్యా తన తొలి సెంచరీ ఏ జట్టుపై సాధించాడు?",
-  o:["ఆస్ట్రేలియా","ఇంగ్లాండ్","శ్రీలంక","దక్షిణాఫ్రికా"],a:2,img:"iconic_pose.jpg",pos:"50% 30%"},
- {q:"2024 T20 ప్రపంచకప్ ఫైనల్‌లో చివరి ఓవర్‌లో దక్షిణాఫ్రికా విజయానికి ఎన్ని పరుగులు కావాల్సి ఉన్నాయి?",
-  o:["12","16","18","20"],a:1,img:"pmo_2024wc.jpg",pos:"60% 16%"},
- {q:"హార్దిక్ పాండ్యా తన ODI అరంగేట్ర మ్యాచ్‌ను ఏ జట్టుపై ఆడాడు?",
-  o:["ఆస్ట్రేలియా","పాకిస్థాన్","న్యూజిలాండ్","ఇంగ్లాండ్"],a:2,img:"mi_bowling.jpg",pos:"50% 18%"},
+const Q = [   // wording and options exactly as spoken in the voice-over
+ {q:"హార్దిక్ పాండ్యా తన టెస్ట్ అరంగేట్రంలో తొలి ఇన్నింగ్స్‌లో ఎన్ని పరుగులు చేశాడు?",
+  o:["50","80","180","120"],a:0,img:"icc_profile.jpg",pos:"50% 12%"},
+ {q:"హార్దిక్ పాండ్యా తన తొలి T20 అంతర్జాతీయ మ్యాచ్‌ను ఏ జట్టుపై ఆడాడు?",
+  o:["ఇంగ్లాండ్","ఆస్ట్రేలియా","శ్రీలంక","దక్షిణాఫ్రికా"],a:1,img:"finger_up.jpg",pos:"42% 30%"},
+ {q:"హార్దిక్ పాండ్యా తన తొలి టెస్ట్ సెంచరీని ఏ జట్టుపై సాధించాడు?",
+  o:["ఇంగ్లాండ్","ఆస్ట్రేలియా","శ్రీలంక","బంగ్లాదేశ్"],a:2,img:"iconic_pose.jpg",pos:"50% 30%"},
+ {q:"2024 T20 ప్రపంచకప్ ఫైనల్‌లో చివరి ఓవర్‌లో భారత్ ఎన్ని పరుగులను కాపాడుకోవాల్సి వచ్చింది?",
+  o:["10 పరుగులు","12 పరుగులు","16 పరుగులు","18 పరుగులు"],a:2,img:"pmo_2024wc.jpg",pos:"60% 16%"},
+ {q:"హార్దిక్ పాండ్యా తన తొలి వన్డే అంతర్జాతీయ మ్యాచ్‌ను ఏ జట్టుపై ఆడాడు?",
+  o:["ఆస్ట్రేలియా","న్యూజిలాండ్","ఇంగ్లాండ్","పాకిస్థాన్"],a:1,img:"mi_bowling.jpg",pos:"50% 18%"},
 ];
 const L = "ABCD";
 const R = 2*Math.PI*66;
@@ -133,6 +136,8 @@ window.render=function(t){
   if(cur.id==='hook1'||cur.id==='hook2'||cur.id==='final'){
     fadeUp(sc.querySelector('.big'),(lt-0.1)/0.35);
     const cta=sc.querySelector('.cta'); if(cta) fadeUp(cta,(t-cur.cta)/0.35);
+    const fo=sc.querySelector('.follow'); if(fo) fadeUp(fo,(t-cur.follow)/0.35);
+    const kk=sc.querySelector('.kick'); if(kk) fadeUp(kk,lt/0.3);
     return;
   }
   if(cur.id==='score'){
